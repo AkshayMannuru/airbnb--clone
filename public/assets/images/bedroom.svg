@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <linearGradient id="g-bedroom" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2f2a26"/>
+      <stop offset="100%" stop-color="#c7845a" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#g-bedroom)"/>
+  <g transform="translate(150,100) scale(1)">
+    <g transform="scale(1)"><path d="M20 65 L20 45 Q20 40 25 40 L45 40 Q50 40 50 45 L50 65 M50 50 L80 50 Q85 50 85 55 L85 65" stroke="#e8d8c3" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M15 65 L88 65" stroke="#e8d8c3" stroke-width="2.5" stroke-linecap="round"/></g>
+  </g>
+</svg>

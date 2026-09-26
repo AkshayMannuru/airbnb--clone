@@ -1,6 +1,8 @@
-import { Bath, BriefcaseBusiness, CarFront, CookingPot, DoorOpen, Fan, Flame, Leaf, PawPrint, ShieldAlert, Video, Waves, Wifi, CigaretteOff } from "lucide-react";
+import Image from "next/image";
+import { Bath, BriefcaseBusiness, CarFront, CookingPot, DoorOpen, Fan, Flame, PawPrint, ShieldAlert, Video, Waves, Wifi, CigaretteOff } from "lucide-react";
 import DateRangeCalendar from "@/components/DateRangeCalendar";
 import SleepingArrangements from "@/components/SleepingArrangements";
+import { listingMedia } from "@/data/property";
 import type { Property } from "@/types/property";
 
 interface PropertyDetailsProps {
@@ -19,9 +21,9 @@ export default function PropertyDetails({ property }: PropertyDetailsProps) {
 
       <section className="guest-favorite-card" aria-label={`Guest favorite, rated ${property.rating} from ${property.reviews} reviews`}>
         <div className="favorite-label">
-          <Leaf className="laurel-leaf laurel-leaf-left" size={30} aria-hidden="true" />
+          <Image className="laurel-leaf laurel-leaf-left" src={listingMedia.reviewLaurelLeft} alt="" width={30} height={30} aria-hidden="true" />
           <strong>Guest<br />favorite</strong>
-          <Leaf className="laurel-leaf laurel-leaf-right" size={30} aria-hidden="true" />
+          <Image className="laurel-leaf laurel-leaf-right" src={listingMedia.reviewLaurelRight} alt="" width={30} height={30} aria-hidden="true" />
         </div>
         <p className="favorite-caption">One of the most loved homes on Airbnb,<br /> according to guests</p>
         <div className="favorite-score">
@@ -35,9 +37,7 @@ export default function PropertyDetails({ property }: PropertyDetailsProps) {
       </section>
 
       <section className="host-summary" id="host" aria-labelledby="host-heading">
-        <div className="host-avatar" aria-label={`${property.hostName}, host`} role="img">
-          <span>{property.hostName.charAt(0).toUpperCase()}</span>
-        </div>
+        <Image className="host-avatar" src={listingMedia.hostAvatar} alt={`${property.hostName}, host`} width={58} height={58} />
         <div className="host-copy">
           <h2 id="host-heading">Hosted by {property.hostName}</h2>
           <p>2 years hosting</p>

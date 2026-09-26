@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <linearGradient id="g-dining" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#332a22"/>
+      <stop offset="100%" stop-color="#c69463" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#g-dining)"/>
+  <g transform="translate(150,100) scale(1)">
+    <g transform="scale(1)"><ellipse cx="50" cy="52" rx="26" ry="10" stroke="#e8d8c3" stroke-width="2.5" fill="none"/><path d="M50 62 L50 72 M40 72 L60 72" stroke="#e8d8c3" stroke-width="2.5" stroke-linecap="round"/></g>
+  </g>
+</svg>

@@ -1,5 +1,7 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Globe2, Menu, Search, UserRound } from "lucide-react";
+import { listingMedia } from "@/data/property";
 
 export default function Header() {
   return (
@@ -13,7 +15,7 @@ export default function Header() {
         </Link>
         <form className="search-pill" role="search" action="#listing">
           <button className="search-segment" type="button" aria-label="Choose a destination">
-            <span className="search-destination-icon" aria-hidden="true">🏡</span>
+            <Image className="search-destination-icon" src={listingMedia.searchHouse} alt="" width={24} height={24} aria-hidden="true" />
             <span>Anywhere</span>
           </button>
           <span className="search-divider" aria-hidden="true" />

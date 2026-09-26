@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <linearGradient id="g-gym" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#26241f"/>
+      <stop offset="100%" stop-color="#b7b09f" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#g-gym)"/>
+  <g transform="translate(150,100) scale(1)">
+    <g transform="scale(1)"><path d="M22 50 L34 50 M66 50 L78 50 M34 42 L34 58 M66 42 L66 58 M34 50 L66 50" stroke="#e8e4d8" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+  </g>
+</svg>

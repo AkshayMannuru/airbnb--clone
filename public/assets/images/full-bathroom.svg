@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <linearGradient id="g-full-bathroom" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#33383a"/>
+      <stop offset="100%" stop-color="#7fa6a3" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#g-full-bathroom)"/>
+  <g transform="translate(150,100) scale(1)">
+    <g transform="scale(1)"><path d="M25 55 L75 55 Q75 68 62 68 L38 68 Q25 68 25 55 Z" stroke="#e3e9e8" stroke-width="2.5" fill="none"/><path d="M30 55 L30 40 Q30 35 35 35 Q40 35 40 40" stroke="#e3e9e8" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+  </g>
+</svg>

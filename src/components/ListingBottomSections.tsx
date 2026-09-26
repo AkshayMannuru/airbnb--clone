@@ -1,4 +1,6 @@
+import Image from "next/image";
 import { ArrowLeft, ArrowRight, CalendarDays, House, KeyRound, Shield, UserRound } from "lucide-react";
+import { listingMedia, nearbyStays } from "@/data/property";
 import type { Property } from "@/types/property";
 
 interface ListingBottomSectionsProps {
@@ -6,14 +8,6 @@ interface ListingBottomSectionsProps {
 }
 
 const coHosts = ["Sharath", "Aman Dev Paha", "Maria Karen Priyanka", "Simran", "Pallavi", "Sanyukta", "Shruti", "Amisha"];
-
-const nearbyStays = [
-  { title: "Beautiful Studio with a view to die for", price: "₹23,600", rating: "4.91", style: "balcony" },
-  { title: "NAQAB - 1bhk with private pool", price: "₹42,218", rating: "4.95", style: "bright" },
-  { title: "Greentique Luxury Flat with plunge pool, Calangute", price: "₹44,506", rating: "4.94", style: "teal" },
-  { title: "The Tropical Studio | 5 mins to Beach", price: "₹22,824", rating: "4.96", style: "tropical" },
-  { title: "Luxury Casa Bella 1BHK with plunge pool, Calangute", price: "₹39,942", rating: "4.95", style: "modern" },
-];
 
 export default function ListingBottomSections({ property }: ListingBottomSectionsProps) {
   return (
@@ -46,7 +40,7 @@ export default function ListingBottomSections({ property }: ListingBottomSection
         <div className="host-layout">
           <div className="host-profile-column">
             <article className="host-profile-card">
-              <div className="host-logo-avatar"><span>MIRASHYA</span><small>HOMES</small><i aria-hidden="true">✓</i></div>
+              <Image className="host-logo-avatar" src={listingMedia.hostAvatar} alt="Mirashya Homes" width={120} height={120} />
               <h3>Mirashya<br />Homes</h3>
               <p>Host</p>
               <div className="host-profile-stats">
@@ -65,7 +59,7 @@ export default function ListingBottomSections({ property }: ListingBottomSection
             <ul className="co-host-list">
               {coHosts.map((name, index) => (
                 <li key={name}>
-                  <span className={`co-host-avatar co-host-avatar-${index % 4}`}>{name.charAt(0)}</span>
+                  <Image className="co-host-avatar" src={listingMedia.coHostAvatars[index % listingMedia.coHostAvatars.length]} alt={`${name}, co-host`} width={39} height={39} />
                   {name}
                 </li>
               ))}
@@ -118,8 +112,8 @@ export default function ListingBottomSections({ property }: ListingBottomSection
         <div className="nearby-stays-grid">
           {nearbyStays.map((stay) => (
             <article className="nearby-stay-card" key={stay.title}>
-              <div className={`nearby-stay-art nearby-art-${stay.style}`} role="img" aria-label={`Illustration for ${stay.title}`}>
-                <span className="nearby-art-window" /><span className="nearby-art-sofa" /><span className="nearby-art-plant" />
+              <div className="nearby-stay-art">
+                <Image className="nearby-stay-image" src={stay.image} alt={stay.imageAlt} fill sizes="(max-width: 1120px) 20vw, 260px" />
                 <button type="button" aria-label={`Save ${stay.title}`} className="nearby-save-button">♡</button>
               </div>
               <h3>{stay.title}</h3>

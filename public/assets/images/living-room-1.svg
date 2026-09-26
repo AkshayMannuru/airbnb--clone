@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <linearGradient id="g-living-room-1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b3229"/>
+      <stop offset="100%" stop-color="#c98a4b" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#g-living-room-1)"/>
+  <g transform="translate(150,100) scale(1)">
+    <g transform="scale(1)"><path d="M20 60 L20 45 L80 45 L80 60 M20 60 L20 70 M80 60 L80 70 M15 60 L85 60" stroke="#e8d8c3" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+  </g>
+</svg>

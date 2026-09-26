@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <linearGradient id="g-full-kitchen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38312b"/>
+      <stop offset="100%" stop-color="#b97a44" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#g-full-kitchen)"/>
+  <g transform="translate(150,100) scale(1)">
+    <g transform="scale(1)"><rect x="30" y="30" width="40" height="40" rx="3" stroke="#e8d8c3" stroke-width="2.5" fill="none"/><path d="M30 45 L70 45" stroke="#e8d8c3" stroke-width="2"/><circle cx="40" cy="37" r="3" fill="#e8d8c3"/><circle cx="60" cy="37" r="3" fill="#e8d8c3"/></g>
+  </g>
+</svg>

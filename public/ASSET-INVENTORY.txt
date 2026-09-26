@@ -1,0 +1,41 @@
+Airbnb reference assets extracted from HAR
+Total assets: 37
+
+Relative path	MIME	Size	Dimensions	Source URL
+assets/images/ui/searchbar-house.png	image/png	39191 bytes	240x216	https://airbnb-clone-umber-two.vercel.app/assets/images/ui/searchbar-house.png
+assets/images/2367476f-11c4-4a14-a7c6-267be62c1d59.jpeg	image/jpeg	300563 bytes	1440x1080	https://airbnb-clone-umber-two.vercel.app/assets/images/2367476f-11c4-4a14-a7c6-267be62c1d59.jpeg
+assets/images/avatars/host.jpeg	image/jpeg	4002 bytes	240x240	https://airbnb-clone-umber-two.vercel.app/assets/images/avatars/host.jpeg
+assets/images/67c61c6f-6260-4809-9510-0360e58a345d.jpeg	image/jpeg	312213 bytes	1440x1080	https://airbnb-clone-umber-two.vercel.app/assets/images/67c61c6f-6260-4809-9510-0360e58a345d.jpeg
+assets/images/a9831aeb-f441-44f5-a38f-4cf54e3f0fcf.jpeg	image/jpeg	320240 bytes	1440x1080	https://airbnb-clone-umber-two.vercel.app/assets/images/a9831aeb-f441-44f5-a38f-4cf54e3f0fcf.jpeg
+assets/images/ui/discount.svg	image/svg+xml	27827 bytes		https://airbnb-clone-umber-two.vercel.app/assets/images/ui/discount.svg
+assets/images/ui/laurel-left.png	image/png	42869 bytes	240x365	https://airbnb-clone-umber-two.vercel.app/assets/images/ui/laurel-left.png
+assets/images/ui/laurel-right.png	image/png	44958 bytes	240x365	https://airbnb-clone-umber-two.vercel.app/assets/images/ui/laurel-right.png
+assets/images/chips/comfort.png	image/png	18011 bytes	120x120	https://airbnb-clone-umber-two.vercel.app/assets/images/chips/comfort.png
+assets/images/chips/accuracy.png	image/png	18185 bytes	120x120	https://airbnb-clone-umber-two.vercel.app/assets/images/chips/accuracy.png
+assets/images/chips/hot-tub.png	image/png	18945 bytes	120x120	https://airbnb-clone-umber-two.vercel.app/assets/images/chips/hot-tub.png
+assets/images/chips/condition.png	image/png	15271 bytes	120x120	https://airbnb-clone-umber-two.vercel.app/assets/images/chips/condition.png
+assets/images/chips/hospitality.png	image/png	15779 bytes	120x120	https://airbnb-clone-umber-two.vercel.app/assets/images/chips/hospitality.png
+assets/images/chips/cleanliness.png	image/png	18827 bytes	120x120	https://airbnb-clone-umber-two.vercel.app/assets/images/chips/cleanliness.png
+assets/images/chips/amenities.png	image/png	18319 bytes	120x120	https://airbnb-clone-umber-two.vercel.app/assets/images/chips/amenities.png
+assets/images/chips/decor.png	image/png	20004 bytes	120x120	https://airbnb-clone-umber-two.vercel.app/assets/images/chips/decor.png
+assets/images/chips/indoor-spaces.png	image/png	21762 bytes	120x120	https://airbnb-clone-umber-two.vercel.app/assets/images/chips/indoor-spaces.png
+assets/images/chips/location.png	image/png	13046 bytes	120x120	https://airbnb-clone-umber-two.vercel.app/assets/images/chips/location.png
+assets/images/avatars/rev1.jpeg	image/jpeg	3942 bytes	120x120	https://airbnb-clone-umber-two.vercel.app/assets/images/avatars/rev1.jpeg
+assets/images/avatars/rev2.jpeg	image/jpeg	5988 bytes	120x120	https://airbnb-clone-umber-two.vercel.app/assets/images/avatars/rev2.jpeg
+assets/images/avatars/rev3.jpeg	image/jpeg	2464 bytes	120x120	https://airbnb-clone-umber-two.vercel.app/assets/images/avatars/rev3.jpeg
+assets/images/avatars/rev4.jpeg	image/jpeg	3714 bytes	120x120	https://airbnb-clone-umber-two.vercel.app/assets/images/avatars/rev4.jpeg
+assets/images/avatars/co1.jpg	image/jpeg	4455 bytes	120x160	https://airbnb-clone-umber-two.vercel.app/assets/images/avatars/co1.jpg
+assets/images/avatars/co2.jpg	image/jpeg	2966 bytes	120x120	https://airbnb-clone-umber-two.vercel.app/assets/images/avatars/co2.jpg
+assets/images/avatars/co3.jpg	image/jpeg	5393 bytes	120x197	https://airbnb-clone-umber-two.vercel.app/assets/images/avatars/co3.jpg
+assets/images/avatars/rev5.jpeg	image/jpeg	3354 bytes	120x120	https://airbnb-clone-umber-two.vercel.app/assets/images/avatars/rev5.jpeg
+assets/images/090d8b0b-b539-42c0-84f8-e1fb0cdf9a93.jpeg	image/jpeg	254939 bytes	1440x1080	https://airbnb-clone-umber-two.vercel.app/assets/images/090d8b0b-b539-42c0-84f8-e1fb0cdf9a93.jpeg
+assets/images/9be71047-fc52-438a-9270-75cb470f6752.jpeg	image/jpeg	237103 bytes	1440x1080	https://airbnb-clone-umber-two.vercel.app/assets/images/9be71047-fc52-438a-9270-75cb470f6752.jpeg
+assets/images/c904e1ab-a39d-4ef0-bdea-8c0bd16b9e3d.jpeg	image/jpeg	250497 bytes	1440x808	https://airbnb-clone-umber-two.vercel.app/assets/images/c904e1ab-a39d-4ef0-bdea-8c0bd16b9e3d.jpeg
+assets/images/56c44812-52c0-4481-90d8-101ec1f34c7a.jpeg	image/jpeg	131933 bytes	1440x1080	https://airbnb-clone-umber-two.vercel.app/assets/images/56c44812-52c0-4481-90d8-101ec1f34c7a.jpeg
+assets/images/97c78f8a-5090-4663-aebc-ba4e13b47092.jpeg	image/jpeg	242162 bytes	1440x1080	https://airbnb-clone-umber-two.vercel.app/assets/images/97c78f8a-5090-4663-aebc-ba4e13b47092.jpeg
+assets/images/9aa8e65f-94ac-4ba0-9a10-9ec91e536d22.jpeg	image/jpeg	165581 bytes	1440x1080	https://airbnb-clone-umber-two.vercel.app/assets/images/9aa8e65f-94ac-4ba0-9a10-9ec91e536d22.jpeg
+assets/images/23ea6621-6f74-4baa-acea-2fd03e312b41.jpeg	image/jpeg	373825 bytes	1440x808	https://airbnb-clone-umber-two.vercel.app/assets/images/23ea6621-6f74-4baa-acea-2fd03e312b41.jpeg
+assets/images/fc02f48f-a937-42c5-895d-f9cc3113d6ca.jpeg	image/jpeg	302761 bytes	1440x1080	https://airbnb-clone-umber-two.vercel.app/assets/images/fc02f48f-a937-42c5-895d-f9cc3113d6ca.jpeg
+assets/images/70325367-cbae-4993-b560-18cd3f6edd53.jpeg	image/jpeg	283201 bytes	1440x1080	https://airbnb-clone-umber-two.vercel.app/assets/images/70325367-cbae-4993-b560-18cd3f6edd53.jpeg
+assets/images/a45feaa2-b607-4092-83ac-5fd4b2894959.jpeg	image/jpeg	281735 bytes	1440x1080	https://airbnb-clone-umber-two.vercel.app/assets/images/a45feaa2-b607-4092-83ac-5fd4b2894959.jpeg
+assets/images/f1da1c3d-0d10-481e-9b63-c71f9073f30b.jpeg	image/jpeg	256692 bytes	1440x1080	https://airbnb-clone-umber-two.vercel.app/assets/images/f1da1c3d-0d10-481e-9b63-c71f9073f30b.jpeg

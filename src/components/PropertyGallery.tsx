@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
 import { Images } from "lucide-react";
 import type { PropertyImage } from "@/types/property";
 
@@ -18,31 +17,21 @@ interface GalleryTileProps {
 }
 
 function GalleryTile({ image, index, onClick }: GalleryTileProps) {
-  const [imageUnavailable, setImageUnavailable] = useState(false);
-
   return (
     <button
-      className={`gallery-tile gallery-tile-${index + 1}${imageUnavailable ? " has-fallback" : ""}`}
+      className={`gallery-tile gallery-tile-${index + 1}`}
       type="button"
       aria-label={`View ${image.room.toLowerCase()} photo`}
       onClick={onClick}
     >
-      <span className={`gallery-art gallery-art-${index + 1}`} aria-hidden="true">
-        <span className="art-window" />
-        <span className="art-furniture" />
-        <span className="art-plant" />
-      </span>
-      {!imageUnavailable && (
-        <Image
-          src={image.src}
-          alt={image.alt}
-          fill
-          priority={index === 0}
-          sizes={index === 0 ? "(max-width: 1120px) 55vw, 620px" : "(max-width: 1120px) 27vw, 300px"}
-          className="gallery-image"
-          onError={() => setImageUnavailable(true)}
-        />
-      )}
+      <Image
+        src={image.src}
+        alt={image.alt}
+        fill
+        priority={index === 0}
+        sizes={index === 0 ? "(max-width: 1120px) 55vw, 620px" : "(max-width: 1120px) 27vw, 300px"}
+        className="gallery-image"
+      />
     </button>
   );
 }

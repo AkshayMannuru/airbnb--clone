@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <linearGradient id="g-balcony" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2c3630"/>
+      <stop offset="100%" stop-color="#8fae7c" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#g-balcony)"/>
+  <g transform="translate(150,100) scale(1)">
+    <g transform="scale(1)"><path d="M18 40 L18 70 M82 40 L82 70 M18 70 L82 70 M18 40 Q50 30 82 40" stroke="#e6ecdf" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M34 70 L34 50 M50 70 L50 50 M66 70 L66 50" stroke="#e6ecdf" stroke-width="2"/></g>
+  </g>
+</svg>

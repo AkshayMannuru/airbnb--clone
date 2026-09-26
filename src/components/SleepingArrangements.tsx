@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
 import type { PropertyImage } from "@/types/property";
 
 interface SleepingArrangementsProps {
@@ -16,28 +15,17 @@ interface SleepingPhotoProps {
 }
 
 function SleepingPhoto({ image, fallbackLabel, bedLabel, scene }: SleepingPhotoProps) {
-  const [imageUnavailable, setImageUnavailable] = useState(!image);
-
   return (
     <article className="sleeping-photo-card">
       <div className={`sleeping-photo-scene sleeping-photo-${scene}`}>
-        {image && !imageUnavailable && (
+        {image && (
           <Image
             src={image.src}
             alt={image.alt}
             fill
             sizes="(max-width: 900px) 42vw, 390px"
             className="sleeping-photo-image"
-            onError={() => setImageUnavailable(true)}
           />
-        )}
-        {imageUnavailable && (
-          <span className="sleeping-photo-art" aria-hidden="true">
-            <span className="sleeping-window" />
-            <span className="sleeping-bed" />
-            <span className="sleeping-nightstand" />
-            {scene === "living-room" && <span className="sleeping-sofa" />}
-          </span>
         )}
       </div>
       <h3>{fallbackLabel}</h3>
