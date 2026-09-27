@@ -82,7 +82,7 @@ export const property: Property = {
     },
     {
       id: 5,
-      src: imagePath("23ea6621-6f74-4baa-acea-2fd03e312b41.jpeg"),
+      src: imagePath("c904e1ab-a39d-4ef0-bdea-8c0bd16b9e3d.jpeg"),
       alt: "Property exterior",
       room: "Exterior",
     },
