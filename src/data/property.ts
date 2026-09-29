@@ -1,4 +1,4 @@
-import { Property } from "@/types/property";
+import type { Property, PropertyImage } from "@/types/property";
 
 const imagePath = (filename: string) => `/assets/images/${filename}`;
 
@@ -36,12 +36,145 @@ export const listingMedia = {
   reviewLaurelRight: imagePath("ui/laurel-right.png"),
 };
 
+export const propertyPhotoCategories = [
+  { name: "Living room 1", subtitle: "Sofa · Air conditioning · Ceiling fan · TV", icon: imagePath("2367476f-11c4-4a14-a7c6-267be62c1d59.jpeg") },
+  { name: "Living room 2", subtitle: "Ceiling fan · Hot tub", icon: imagePath("70325367-cbae-4993-b560-18cd3f6edd53.jpeg") },
+  { name: "Full kitchen", subtitle: "Freezer · Fridge · Blender · Cooker · Cooking basics · Kettle · Microwave · Toaster · Wine glasses · Coffee · Crockery and cutlery", icon: imagePath("9aa8e65f-94ac-4ba0-9a10-9ec91e536d22.jpeg") },
+  { name: "Bedroom", subtitle: "Double bed · Air conditioning · Bed linen · Ceiling fan · Clothes storage · Cot · Hangers · Iron · Room-darkening blinds · Cleaning available during stay · Cleaning products · Long-term stays allowed · Private entrance · Wifi", icon: imagePath("67c61c6f-6260-4809-9510-0360e58a345d.jpeg") },
+  { name: "Full bathroom", subtitle: "Hot water · Jacuzzi · Body wash · Conditioner · Hair dryer · Shampoo · Shower gel", icon: imagePath("56c44812-52c0-4481-90d8-101ec1f34c7a.jpeg") },
+  { name: "Gym", subtitle: "Free weights · Treadmill · Exercise bike · Fitness equipment", icon: imagePath("a45feaa2-b607-4092-83ac-5fd4b2894959.jpeg") },
+  { name: "Exterior", subtitle: "Building entrance · Courtyard · Architecture", icon: imagePath("23ea6621-6f74-4baa-acea-2fd03e312b41.jpeg") },
+  { name: "Pool", subtitle: "Plunge pool · Outdoor seating · Sun loungers", icon: imagePath("fc02f48f-a937-42c5-895d-f9cc3113d6ca.jpeg") },
+  { name: "Additional photos", subtitle: "Balcony · Terrace view · Interior details", icon: imagePath("090d8b0b-b539-42c0-84f8-e1fb0cdf9a93.jpeg") },
+];
+
+const photoAssets = [
+  "2367476f-11c4-4a14-a7c6-267be62c1d59.jpeg", // 0
+  "70325367-cbae-4993-b560-18cd3f6edd53.jpeg", // 1
+  "9be71047-fc52-438a-9270-75cb470f6752.jpeg", // 2
+  "67c61c6f-6260-4809-9510-0360e58a345d.jpeg", // 3
+  "c904e1ab-a39d-4ef0-bdea-8c0bd16b9e3d.jpeg", // 4
+  "090d8b0b-b539-42c0-84f8-e1fb0cdf9a93.jpeg", // 5
+  "56c44812-52c0-4481-90d8-101ec1f34c7a.jpeg", // 6
+  "97c78f8a-5090-4663-aebc-ba4e13b47092.jpeg", // 7
+  "9aa8e65f-94ac-4ba0-9a10-9ec91e536d22.jpeg", // 8
+  "23ea6621-6f74-4baa-acea-2fd03e312b41.jpeg", // 9
+  "fc02f48f-a937-42c5-895d-f9cc3113d6ca.jpeg", // 10
+  "a45feaa2-b607-4092-83ac-5fd4b2894959.jpeg", // 11
+  "a9831aeb-f441-44f5-a38f-4cf54e3f0fcf.jpeg", // 12
+  "f1da1c3d-0d10-481e-9b63-c71f9073f30b.jpeg", // 13
+];
+
+const categoriesList = [
+  { category: "Living room 1", room: "Living room 1", count: 5 },
+  { category: "Living room 2", room: "Living room 2", count: 5 },
+  { category: "Full kitchen", room: "Kitchen", count: 5 },
+  { category: "Bedroom", room: "Bedroom", count: 5 },
+  { category: "Full bathroom", room: "Bathroom", count: 5 },
+  { category: "Gym", room: "Gym", count: 5 },
+  { category: "Exterior", room: "Exterior", count: 5 },
+  { category: "Pool", room: "Pool", count: 4 },
+  { category: "Additional photos", room: "Additional", count: 4 },
+];
+
+const photoDescriptions: Record<string, string[]> = {
+  "Living room 1": [
+    "Living room with a sofa, dining table, and warm wood details",
+    "Spacious living area with natural ambient lighting",
+    "Cozy lounge seating area with accent lighting",
+    "Living room layout showcasing open floor design",
+    "Main sofa and coffee table in living room 1",
+  ],
+  "Living room 2": [
+    "Living room seating beside the private jacuzzi",
+    "Jacuzzi view from living room 2 lounge",
+    "Dark tiled wall seating in living room 2",
+    "Lounge chairs in private jacuzzi area",
+    "Side view of living room 2 seating space",
+  ],
+  "Full kitchen": [
+    "Kitchen counter opening onto the living area",
+    "Full kitchen equipped with modern appliances",
+    "Kitchen breakfast bar with seating",
+    "Cooking area with wooden cabinetry",
+    "Kitchen view showing microwave and coffee setup",
+  ],
+  "Bedroom": [
+    "Bedroom with a double bed and soft natural light",
+    "Bedroom with a neatly made double bed",
+    "Bedroom with a double bed and a bright window",
+    "Master bedroom with warm wood flooring",
+    "Comfortable bedroom space with bedside lamps",
+  ],
+  "Full bathroom": [
+    "Private jacuzzi beside the dark tiled wall",
+    "Bathroom with a freestanding jacuzzi tub",
+    "Jacuzzi tub and tiled bathroom interior",
+    "Modern bathroom vanity and tub setup",
+    "Ensuite bathroom featuring premium fixtures",
+  ],
+  "Gym": [
+    "Fitness center with workout equipment",
+    "Cardio machines and weights in gym room",
+    "Well-equipped fitness area for guests",
+    "Facilities lounge and fitness zone",
+    "Gym view showing exercise equipment",
+  ],
+  "Exterior": [
+    "Close exterior view of the apartment building",
+    "Wide aerial view of the apartment building",
+    "Exterior architecture of Mirashya Condominiums",
+    "Front entrance view of the building complex",
+    "Lush landscape surrounding the apartment building",
+  ],
+  "Pool": [
+    "Outdoor jacuzzi with lounge seating",
+    "Private plunge pool in the apartment courtyard",
+    "Sun loungers by the swimming pool area",
+    "Courtyard plunge pool surrounded by tropical greenery",
+  ],
+  "Additional photos": [
+    "Evening pool lighting in the courtyard",
+    "Private balcony view of tropical greenery",
+    "Sunset view over Candolim neighborhood",
+    "Detail view of condominium amenities",
+  ],
+};
+
+let currentGlobalIndex = 0;
+
+export const propertyPhotos: PropertyImage[] = categoriesList.flatMap(({ category, room, count }) => {
+  const descriptions = photoDescriptions[category] || [];
+  return Array.from({ length: count }, (_, i) => {
+    const idx = currentGlobalIndex++;
+    const assetName = photoAssets[idx % photoAssets.length];
+    const isExteriorShort = assetName.includes("c904e1ab") || assetName.includes("23ea6621");
+    return {
+      id: idx + 1,
+      globalIndex: idx,
+      index: idx,
+      src: imagePath(assetName),
+      alt: descriptions[i] || `${category} photo ${i + 1}`,
+      room,
+      category,
+      width: 1440,
+      height: isExteriorShort ? 808 : 1080,
+    };
+  });
+});
+
+export const heroPhotoIds = [1, 2, 3, 4, 5] as const;
+export const heroPhotoIndexes = [0, 1, 2, 3, 4];
+export const heroPhotos = heroPhotoIndexes.map((index) => propertyPhotos[index]);
+
+const photoById = (id: number) => propertyPhotos.find((photo) => photo.id === id) || propertyPhotos[0];
+
 export const nearbyStays = [
-  { title: "Beautiful Studio with a view to die for", price: "₹23,600", rating: "4.91", image: imagePath("090d8b0b-b539-42c0-84f8-e1fb0cdf9a93.jpeg"), imageAlt: "Private outdoor jacuzzi and lounge seating" },
-  { title: "NAQAB - 1bhk with private pool", price: "₹42,218", rating: "4.95", image: imagePath("9be71047-fc52-438a-9270-75cb470f6752.jpeg"), imageAlt: "Bright bathroom with a private jacuzzi" },
-  { title: "Greentique Luxury Flat with plunge pool, Calangute", price: "₹44,506", rating: "4.94", image: imagePath("a9831aeb-f441-44f5-a38f-4cf54e3f0fcf.jpeg"), imageAlt: "Warm living room with sofa seating" },
-  { title: "The Tropical Studio | 5 mins to Beach", price: "₹22,824", rating: "4.96", image: imagePath("fc02f48f-a937-42c5-895d-f9cc3113d6ca.jpeg"), imageAlt: "Apartment courtyard swimming pool" },
-  { title: "Luxury Casa Bella 1BHK with plunge pool, Calangute", price: "₹39,942", rating: "4.95", image: imagePath("c904e1ab-a39d-4ef0-bdea-8c0bd16b9e3d.jpeg"), imageAlt: "Apartment building exterior" },
+  { title: "Beautiful Studio with a view to die for", price: "₹23,600", rating: "4.91", image: photoById(6).src, imageAlt: photoById(6).alt },
+  { title: "NAQAB - 1bhk with private pool", price: "₹42,218", rating: "4.95", image: photoById(3).src, imageAlt: photoById(3).alt },
+  { title: "Greentique Luxury Flat with plunge pool, Calangute", price: "₹44,506", rating: "4.94", image: photoById(13).src, imageAlt: photoById(13).alt },
+  { title: "The Tropical Studio | 5 mins to Beach", price: "₹22,824", rating: "4.96", image: photoById(11).src, imageAlt: photoById(11).alt },
+  { title: "Luxury Casa Bella 1BHK with plunge pool, Calangute", price: "₹39,942", rating: "4.95", image: photoById(5).src, imageAlt: photoById(5).alt },
 ];
 
 export const property: Property = {
@@ -55,36 +188,5 @@ export const property: Property = {
   bathrooms: 1,
   hostName: "Mirashya Homes",
 
-  images: [
-    {
-      id: 1,
-      src: imagePath("2367476f-11c4-4a14-a7c6-267be62c1d59.jpeg"),
-      alt: "Property living room",
-      room: "Living room",
-    },
-    {
-      id: 2,
-      src: imagePath("70325367-cbae-4993-b560-18cd3f6edd53.jpeg"),
-      alt: "Living room seating beside the private jacuzzi",
-      room: "Living room",
-    },
-    {
-      id: 3,
-      src: imagePath("9be71047-fc52-438a-9270-75cb470f6752.jpeg"),
-      alt: "Private jacuzzi beside the dark tiled wall",
-      room: "Bathroom",
-    },
-    {
-      id: 4,
-      src: imagePath("67c61c6f-6260-4809-9510-0360e58a345d.jpeg"),
-      alt: "Property bedroom",
-      room: "Bedroom",
-    },
-    {
-      id: 5,
-      src: imagePath("c904e1ab-a39d-4ef0-bdea-8c0bd16b9e3d.jpeg"),
-      alt: "Property exterior",
-      room: "Exterior",
-    },
-  ],
+  images: propertyPhotos,
 };

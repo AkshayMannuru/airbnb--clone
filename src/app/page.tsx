@@ -4,7 +4,7 @@ import GuestReviews from "@/components/GuestReviews";
 import ListingBottomSections from "@/components/ListingBottomSections";
 import ListingHeader from "@/components/ListingHeader";
 import PropertyDetails from "@/components/PropertyDetails";
-import PropertyGallery from "@/components/PropertyGallery";
+import PhotoExperience from "@/components/PhotoExperience";
 import StickyListingBar from "@/components/StickyListingBar";
 import { property } from "@/data/property";
 
@@ -16,7 +16,7 @@ export default function Home() {
 
       <main className="page-container listing-page" id="listing">
         <ListingHeader property={property} />
-        <PropertyGallery images={property.images} />
+        <PhotoExperience />
         <div className="listing-content-grid">
           <PropertyDetails property={property} />
           <BookingCard property={property} />

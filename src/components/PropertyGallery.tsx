@@ -6,14 +6,14 @@ import type { PropertyImage } from "@/types/property";
 
 interface PropertyGalleryProps {
   images: PropertyImage[];
-  onImageClick?: (image: PropertyImage) => void;
-  onShowAllPhotos?: () => void;
+  onImageClick?: (image: PropertyImage, index: number, trigger: HTMLButtonElement) => void;
+  onShowAllPhotos?: (trigger: HTMLButtonElement) => void;
 }
 
 interface GalleryTileProps {
   image: PropertyImage;
   index: number;
-  onClick: () => void;
+  onClick: (trigger: HTMLButtonElement) => void;
 }
 
 function GalleryTile({ image, index, onClick }: GalleryTileProps) {
@@ -22,7 +22,7 @@ function GalleryTile({ image, index, onClick }: GalleryTileProps) {
       className={`gallery-tile gallery-tile-${index + 1}`}
       type="button"
       aria-label={`View ${image.room.toLowerCase()} photo`}
-      onClick={onClick}
+      onClick={(event) => onClick(event.currentTarget)}
     >
       <Image
         src={image.src}
@@ -40,9 +40,9 @@ export default function PropertyGallery({ images, onImageClick, onShowAllPhotos 
   return (
     <section className="property-gallery" id="photos" aria-label="Property photos">
       {images.slice(0, 5).map((image, index) => (
-        <GalleryTile key={image.id} image={image} index={index} onClick={() => onImageClick?.(image)} />
+        <GalleryTile key={image.id} image={image} index={index} onClick={(trigger) => onImageClick?.(image, index, trigger)} />
       ))}
-      <button className="show-photos-button" type="button" onClick={onShowAllPhotos}>
+      <button className="show-photos-button" type="button" onClick={(event) => onShowAllPhotos?.(event.currentTarget)}>
         <Images size={16} aria-hidden="true" /> Show all photos
       </button>
     </section>

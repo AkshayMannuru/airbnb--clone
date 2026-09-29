@@ -58,7 +58,7 @@ export default function GuestReviews() {
         <div className="review-award-score">
           <Image className="review-laurel" src={listingMedia.reviewLaurelLeft} alt="" width={64} height={108} aria-hidden="true" />
           <strong>4.95</strong>
-          <Image className="review-laurel review-laurel-right" src={listingMedia.reviewLaurelRight} alt="" width={64} height={108} aria-hidden="true" />
+          <Image className="review-laurel" src={listingMedia.reviewLaurelLeft} alt="" width={64} height={108} aria-hidden="true" style={{ transform: "scaleX(-1)" }} />
         </div>
         <h2 id="guest-reviews-heading">Guest favourite</h2>
         <p>This home is a guest favourite based on ratings, reviews and<br /> reliability</p>

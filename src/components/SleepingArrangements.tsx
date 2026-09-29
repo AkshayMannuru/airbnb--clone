@@ -35,8 +35,8 @@ function SleepingPhoto({ image, fallbackLabel, bedLabel, scene }: SleepingPhotoP
 }
 
 export default function SleepingArrangements({ images }: SleepingArrangementsProps) {
-  const bedroom = images.find((image) => image.room.toLowerCase() === "bedroom");
-  const livingRoom = images.find((image) => image.room.toLowerCase() === "living room");
+  const bedroom = images.find((image) => image.room.toLowerCase().includes("bedroom"));
+  const livingRoom = images.find((image) => image.room.toLowerCase().includes("living room"));
 
   return (
     <div className="sleeping-photo-grid">

@@ -1,8 +1,13 @@
 export interface PropertyImage {
   id: number;
+  globalIndex: number;
+  index: number;
   src: string;
   alt: string;
   room: string;
+  category: string;
+  width: number;
+  height: number;
 }
 
 export interface Property {

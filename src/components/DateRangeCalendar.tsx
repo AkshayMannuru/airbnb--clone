@@ -1,7 +1,7 @@
 "use client";
 
 import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 const initialCheckIn = new Date(2026, 9, 18);
 const initialCheckout = new Date(2026, 9, 23);
@@ -35,6 +35,26 @@ function formatShortDate(date: Date) {
 
 function countNights(checkIn: Date, checkout: Date) {
   return Math.round((checkout.getTime() - checkIn.getTime()) / 86_400_000);
+}
+
+function broadcastDatesChange(checkIn: Date | null, checkOut: Date | null) {
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(
+      new CustomEvent("airbnb:dates-changed", {
+        detail: { checkIn, checkOut },
+      })
+    );
+  }
+}
+
+function getTodayDate() {
+  const now = new Date();
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+}
+
+function getDefaultCheckoutDate(nights = 5) {
+  const today = getTodayDate();
+  return new Date(today.getFullYear(), today.getMonth(), today.getDate() + nights);
 }
 
 interface MonthCalendarProps {
@@ -73,6 +93,8 @@ function MonthCalendar({ month, checkIn, checkout, onSelect }: MonthCalendarProp
             "calendar-day",
             isCheckIn ? "is-check-in" : "",
             isCheckout ? "is-checkout" : "",
+            isCheckIn && checkout !== null ? "has-checkout" : "",
+            isCheckout && checkIn !== null ? "has-checkin" : "",
             inRange ? "is-in-range" : "",
             unavailable ? "is-unavailable" : "",
           ].filter(Boolean).join(" ");
@@ -87,7 +109,7 @@ function MonthCalendar({ month, checkIn, checkout, onSelect }: MonthCalendarProp
               aria-label={date.toLocaleDateString("en-US", { dateStyle: "full" })}
               onClick={() => onSelect(date)}
             >
-              {day}
+              <span>{day}</span>
             </button>
           );
         })}
@@ -97,28 +119,49 @@ function MonthCalendar({ month, checkIn, checkout, onSelect }: MonthCalendarProp
 }
 
 export default function DateRangeCalendar() {
-  const [visibleMonth, setVisibleMonth] = useState(new Date(2026, 9, 1));
-  const [checkIn, setCheckIn] = useState<Date | null>(initialCheckIn);
-  const [checkout, setCheckout] = useState<Date | null>(initialCheckout);
+  const [visibleMonth, setVisibleMonth] = useState<Date>(() => {
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), 1);
+  });
+  const [checkIn, setCheckIn] = useState<Date | null>(() => getTodayDate());
+  const [checkout, setCheckout] = useState<Date | null>(() => getDefaultCheckoutDate(5));
+
+  // Sync state with global date changes from BookingCard
+  useEffect(() => {
+    function handleDatesChanged(e: Event) {
+      const customEvent = e as CustomEvent<{ checkIn: Date | null; checkOut: Date | null }>;
+      if (customEvent.detail) {
+        setCheckIn(customEvent.detail.checkIn);
+        setCheckout(customEvent.detail.checkOut);
+      }
+    }
+    window.addEventListener("airbnb:dates-changed", handleDatesChanged);
+    return () => window.removeEventListener("airbnb:dates-changed", handleDatesChanged);
+  }, []);
 
   const selectDate = (date: Date) => {
+    let nextCheckIn = checkIn;
+    let nextCheckout = checkout;
+
     if (checkIn === null || checkout !== null) {
-      setCheckIn(date);
-      setCheckout(null);
-      return;
+      nextCheckIn = date;
+      nextCheckout = null;
+    } else if (date <= checkIn) {
+      nextCheckIn = date;
+      nextCheckout = null;
+    } else {
+      nextCheckout = date;
     }
 
-    if (date <= checkIn) {
-      setCheckIn(date);
-      return;
-    }
-
-    setCheckout(date);
+    setCheckIn(nextCheckIn);
+    setCheckout(nextCheckout);
+    broadcastDatesChange(nextCheckIn, nextCheckout);
   };
 
   const clearDates = () => {
     setCheckIn(null);
     setCheckout(null);
+    broadcastDatesChange(null, null);
   };
 
   const nights = checkIn && checkout ? countNights(checkIn, checkout) : null;
@@ -168,3 +211,4 @@ export default function DateRangeCalendar() {
     </section>
   );
 }
+
