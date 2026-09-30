@@ -38,7 +38,7 @@ export const listingMedia = {
 
 export const propertyPhotoCategories = [
   { name: "Living room 1", subtitle: "Sofa · Air conditioning · Ceiling fan · TV", icon: imagePath("2367476f-11c4-4a14-a7c6-267be62c1d59.jpeg") },
-  { name: "Living room 2", subtitle: "Ceiling fan · Hot tub", icon: imagePath("70325367-cbae-4993-b560-18cd3f6edd53.jpeg") },
+  { name: "Living room 2", subtitle: "Ceiling fan · Hot tub", icon: imagePath("090d8b0b-b539-42c0-84f8-e1fb0cdf9a93.jpeg") },
   { name: "Full kitchen", subtitle: "Freezer · Fridge · Blender · Cooker · Cooking basics · Kettle · Microwave · Toaster · Wine glasses · Coffee · Crockery and cutlery", icon: imagePath("9aa8e65f-94ac-4ba0-9a10-9ec91e536d22.jpeg") },
   { name: "Bedroom", subtitle: "Double bed · Air conditioning · Bed linen · Ceiling fan · Clothes storage · Cot · Hangers · Iron · Room-darkening blinds · Cleaning available during stay · Cleaning products · Long-term stays allowed · Private entrance · Wifi", icon: imagePath("67c61c6f-6260-4809-9510-0360e58a345d.jpeg") },
   { name: "Full bathroom", subtitle: "Hot water · Jacuzzi · Body wash · Conditioner · Hair dryer · Shampoo · Shower gel", icon: imagePath("56c44812-52c0-4481-90d8-101ec1f34c7a.jpeg") },
@@ -49,16 +49,16 @@ export const propertyPhotoCategories = [
 ];
 
 const photoAssets = [
-  "2367476f-11c4-4a14-a7c6-267be62c1d59.jpeg", // 0
-  "70325367-cbae-4993-b560-18cd3f6edd53.jpeg", // 1
-  "9be71047-fc52-438a-9270-75cb470f6752.jpeg", // 2
-  "67c61c6f-6260-4809-9510-0360e58a345d.jpeg", // 3
-  "c904e1ab-a39d-4ef0-bdea-8c0bd16b9e3d.jpeg", // 4
-  "090d8b0b-b539-42c0-84f8-e1fb0cdf9a93.jpeg", // 5
+  "2367476f-11c4-4a14-a7c6-267be62c1d59.jpeg", // 0 - Main Hero Image
+  "090d8b0b-b539-42c0-84f8-e1fb0cdf9a93.jpeg", // 1 - 2nd Hero Image (Requested Lounge Photo)
+  "9be71047-fc52-438a-9270-75cb470f6752.jpeg", // 2 - 3rd Hero Image (Jacuzzi Tub)
+  "67c61c6f-6260-4809-9510-0360e58a345d.jpeg", // 3 - 4th Hero Image (Bedroom)
+  "23ea6621-6f74-4baa-acea-2fd03e312b41.jpeg", // 4 - 5th Hero Image (Building Exterior)
+  "70325367-cbae-4993-b560-18cd3f6edd53.jpeg", // 5
   "56c44812-52c0-4481-90d8-101ec1f34c7a.jpeg", // 6
   "97c78f8a-5090-4663-aebc-ba4e13b47092.jpeg", // 7
   "9aa8e65f-94ac-4ba0-9a10-9ec91e536d22.jpeg", // 8
-  "23ea6621-6f74-4baa-acea-2fd03e312b41.jpeg", // 9
+  "c904e1ab-a39d-4ef0-bdea-8c0bd16b9e3d.jpeg", // 9
   "fc02f48f-a937-42c5-895d-f9cc3113d6ca.jpeg", // 10
   "a45feaa2-b607-4092-83ac-5fd4b2894959.jpeg", // 11
   "a9831aeb-f441-44f5-a38f-4cf54e3f0fcf.jpeg", // 12
