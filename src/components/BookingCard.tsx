@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { ChevronDown, Flag, Tag, Minus, Plus, CheckCircle2, AlertCircle, X, ShieldCheck } from "lucide-react";
 import type { Property } from "@/types/property";
+import { saveTrip, type TripItem } from "@/utils/userStore";
 
 interface BookingCardProps {
   property: Property;
@@ -63,24 +64,49 @@ export default function BookingCard({ property }: BookingCardProps) {
     setMounted(true);
   }, []);
 
+  // Lock body scroll when modal is open
+  useEffect(() => {
+    if (termsModalOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [termsModalOpen]);
+
+  // Auto-dismiss top-right toast alert after 4 seconds
+  useEffect(() => {
+    if (sweetAlert?.open) {
+      const timer = setTimeout(() => {
+        setSweetAlert(null);
+      }, 4000);
+      return () => clearTimeout(timer);
+    }
+  }, [sweetAlert]);
+
   // Listen to date changes from DateRangeCalendar
   useEffect(() => {
     function handleDatesChanged(e: Event) {
-      const customEvent = e as CustomEvent<{ checkIn: Date | null; checkOut: Date | null }>;
+      const customEvent = e as CustomEvent<{ checkIn: Date | null; checkOut: Date | null; claimed?: boolean }>;
       if (customEvent.detail) {
         setCheckIn(customEvent.detail.checkIn);
         setCheckOut(customEvent.detail.checkOut);
+        if (typeof customEvent.detail.claimed === "boolean") {
+          setClaimed(customEvent.detail.claimed);
+        }
       }
     }
     window.addEventListener("airbnb:dates-changed", handleDatesChanged);
     return () => window.removeEventListener("airbnb:dates-changed", handleDatesChanged);
   }, []);
 
-  const broadcastChange = (start: Date | null, end: Date | null) => {
+  const broadcastChange = (start: Date | null, end: Date | null, isClaimed?: boolean) => {
     if (typeof window !== "undefined") {
       window.dispatchEvent(
         new CustomEvent("airbnb:dates-changed", {
-          detail: { checkIn: start, checkOut: end },
+          detail: { checkIn: start, checkOut: end, claimed: isClaimed ?? claimed },
         })
       );
     }
@@ -212,11 +238,30 @@ export default function BookingCard({ property }: BookingCardProps) {
       return;
     }
 
+    const confCode = `HM-GOA-${Math.floor(1000 + Math.random() * 9000)}`;
+    const newTripItem: TripItem = {
+      id: `trip-${Date.now()}`,
+      title: property.title,
+      location: property.location,
+      checkIn: formatDate(checkIn),
+      checkOut: formatDate(checkOut),
+      nights: nights,
+      guests: `${totalGuests} guest${totalGuests > 1 ? "s" : ""}${guests.infants > 0 ? `, ${guests.infants} infant` : ""}`,
+      totalPrice: `₹${finalTotal.toLocaleString()}${claimed ? " (10% Off)" : ""}`,
+      status: "Confirmed",
+      image: property.images[0]?.src || "/assets/images/2367476f-11c4-4a14-a7c6-267be62c1d59.jpeg",
+      host: property.hostName,
+      confirmationCode: confCode,
+      bookedAt: "Just now",
+    };
+
+    saveTrip(newTripItem);
+
     setSweetAlert({
       open: true,
       type: "success",
-      title: "Reservation Confirmed! 🎉",
-      message: `Your reservation request for ${nights} night${nights > 1 ? "s" : ""} (${formatDate(checkIn)} – ${formatDate(checkOut)}) for ${totalGuests} guest${totalGuests > 1 ? "s" : ""} has been submitted successfully to Mirashya Homes.`,
+      title: "Reservation Confirmed & Saved! 🎉",
+      message: `Your reservation request for ${nights} night${nights > 1 ? "s" : ""} (${formatDate(checkIn)} – ${formatDate(checkOut)}) for ${totalGuests} guest${totalGuests > 1 ? "s" : ""} has been saved to "My Trips & Reservations".`,
     });
   };
 
@@ -237,7 +282,11 @@ export default function BookingCard({ property }: BookingCardProps) {
         </p>
         <button
           type="button"
-          onClick={() => setClaimed(!claimed)}
+          onClick={() => {
+            const next = !claimed;
+            setClaimed(next);
+            broadcastChange(checkIn, checkOut, next);
+          }}
           aria-label="Claim 10 percent off"
         >
           {claimed ? "Claimed ✓" : "Claim"}
@@ -340,7 +389,7 @@ export default function BookingCard({ property }: BookingCardProps) {
                   })}
                 </div>
                 <div className="date-picker-footer">
-                  <button type="button" className="clear-dates-btn" onClick={() => { setCheckIn(null); setCheckOut(null); setSelectingStep("checkin"); }}>Clear dates</button>
+                  <button type="button" className="clear-dates-btn" onClick={() => { setCheckIn(null); setCheckOut(null); setSelectingStep("checkin"); broadcastChange(null, null); }}>Clear dates</button>
                   <button type="button" className="close-dates-btn" onClick={() => setDatePickerOpen(false)}>Done</button>
                 </div>
               </div>
@@ -456,36 +505,35 @@ export default function BookingCard({ property }: BookingCardProps) {
         document.body
       )}
 
-      {/* CUSTOM AIRBNB SWEET ALERT MODAL (Rendered in document.body via Portal) */}
+      {/* CUSTOM AIRBNB TOP-RIGHT SWEET ALERT TOAST */}
       {mounted && sweetAlert?.open && createPortal(
-        <div className="airbnb-modal-backdrop" onClick={() => setSweetAlert(null)}>
-          <div className="airbnb-sweet-alert-card" onClick={(e) => e.stopPropagation()}>
-            <div className="sweet-alert-icon">
+        <div className="airbnb-top-right-toast-container">
+          <div className="airbnb-top-right-toast" onClick={(e) => e.stopPropagation()}>
+            <div
+              className="toast-icon-wrapper"
+              style={{
+                background: sweetAlert.type === "success" ? "#e6f4ea" : "#fff0f3",
+              }}
+            >
               {sweetAlert.type === "success" ? (
-                <CheckCircle2 size={54} color="#ff385c" strokeWidth={1.8} />
+                <CheckCircle2 size={22} color="#137333" strokeWidth={2} />
               ) : (
-                <AlertCircle size={54} color="#e31c5f" strokeWidth={1.8} />
+                <AlertCircle size={22} color="#e31c5f" strokeWidth={2} />
               )}
             </div>
-            <h3>{sweetAlert.title}</h3>
-            <p className="sweet-alert-message">{sweetAlert.message}</p>
-
-            {sweetAlert.type === "success" && (
-              <div className="sweet-alert-summary">
-                <div className="summary-item"><span>Property</span><strong>Amor De Goa by Mirashya Homes</strong></div>
-                <div className="summary-item"><span>Dates</span><strong>{formatDate(checkIn)} – {formatDate(checkOut)} ({nights} nights)</strong></div>
-                <div className="summary-item"><span>Guests</span><strong>{totalGuests} Guests{guests.infants > 0 ? `, ${guests.infants} Infant` : ""}</strong></div>
-                <div className="summary-item"><span>Total Price</span><strong>₹{finalTotal.toLocaleString()} {claimed ? "(10% Off)" : ""}</strong></div>
-              </div>
-            )}
-
+            <div className="toast-body-content">
+              <h4>{sweetAlert.title}</h4>
+              <p>{sweetAlert.message}</p>
+            </div>
             <button
-              className="airbnb-btn-primary full-width"
               type="button"
+              className="toast-close-btn"
               onClick={() => setSweetAlert(null)}
+              aria-label="Close notification"
             >
-              {sweetAlert.type === "success" ? "Done" : "Got it"}
+              <X size={16} />
             </button>
+            <div className="toast-progress-bar" />
           </div>
         </div>,
         document.body

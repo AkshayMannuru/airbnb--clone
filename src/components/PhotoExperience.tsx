@@ -235,7 +235,7 @@ export default function PhotoExperience() {
     <>
       <PropertyGallery
         images={heroPhotos}
-        onImageClick={(_, heroIndex, trigger) => openTour(heroPhotoIndexes[heroIndex] ?? 0, trigger)}
+        onImageClick={(_img, _heroIndex, trigger) => openTour(0, trigger)}
         onShowAllPhotos={(trigger) => openTour(0, trigger)}
       />
       <PhotoTour

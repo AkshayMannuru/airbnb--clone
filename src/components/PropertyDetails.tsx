@@ -1,8 +1,46 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
-import { Bath, BriefcaseBusiness, CarFront, CookingPot, DoorOpen, Fan, Flame, PawPrint, ShieldAlert, Video, Waves, Wifi, CigaretteOff, X } from "lucide-react";
+import {
+  Baby,
+  Bath,
+  BedDouble,
+  Box,
+  BriefcaseBusiness,
+  Building,
+  Calendar,
+  CarFront,
+  CigaretteOff,
+  Coffee,
+  Compass,
+  CookingPot,
+  DoorOpen,
+  Droplets,
+  Dumbbell,
+  Fan,
+  Flame,
+  Key,
+  Microwave,
+  Moon,
+  PawPrint,
+  Refrigerator,
+  ShieldAlert,
+  Shirt,
+  Sparkles,
+  Sun,
+  Tag,
+  Tv,
+  Umbrella,
+  Utensils,
+  Video,
+  Waves,
+  Wifi,
+  Wind,
+  Wine,
+  X,
+} from "lucide-react";
 import DateRangeCalendar from "@/components/DateRangeCalendar";
 import SleepingArrangements from "@/components/SleepingArrangements";
 import { listingMedia } from "@/data/property";
@@ -12,7 +50,105 @@ interface PropertyDetailsProps {
   property: Property;
 }
 
-const allAmenities = [
+const categorizedAmenities = [
+  {
+    category: "Bathroom",
+    items: [
+      { icon: Wind, label: "Hairdryer" },
+      { icon: Sparkles, label: "Cleaning products" },
+      { icon: Droplets, label: "Shampoo" },
+      { icon: Flame, label: "Hot water" },
+      { icon: Bath, label: "Shower gel" },
+      { icon: Bath, label: "Body wash" },
+      { icon: Bath, label: "Conditioner" },
+      { icon: Waves, label: "Private Jacuzzi tub" },
+    ],
+  },
+  {
+    category: "Bedroom and laundry",
+    items: [
+      { icon: Shirt, label: "Washing machine" },
+      { icon: Tag, label: "Hangers" },
+      { icon: BedDouble, label: "Bed linen" },
+      { icon: Sun, label: "Iron" },
+      { icon: Box, label: "Clothes storage" },
+      { icon: Moon, label: "Room-darkening blinds" },
+      { icon: Baby, label: "Cot" },
+    ],
+  },
+  {
+    category: "Entertainment",
+    items: [
+      { icon: Tv, label: "Smart TV" },
+      { icon: Wifi, label: "High-speed Wifi (100+ Mbps)" },
+    ],
+  },
+  {
+    category: "Heating and cooling",
+    items: [
+      { icon: Fan, label: "Air conditioning" },
+      { icon: Fan, label: "Ceiling fan" },
+    ],
+  },
+  {
+    category: "Home safety",
+    items: [
+      { icon: Video, label: "Exterior security cameras on property" },
+      { icon: ShieldAlert, label: "Carbon monoxide alarm", unavailable: true },
+      { icon: CigaretteOff, label: "Smoke alarm", unavailable: true },
+    ],
+  },
+  {
+    category: "Kitchen and dining",
+    items: [
+      { icon: CookingPot, label: "Full kitchen" },
+      { icon: Refrigerator, label: "Fridge" },
+      { icon: Refrigerator, label: "Freezer" },
+      { icon: Microwave, label: "Microwave" },
+      { icon: Utensils, label: "Cooking basics (Pots, pans, oil, salt)" },
+      { icon: Utensils, label: "Crockery and cutlery" },
+      { icon: Coffee, label: "Kettle & Coffee maker" },
+      { icon: Wine, label: "Wine glasses" },
+      { icon: Utensils, label: "Toaster & Blender" },
+    ],
+  },
+  {
+    category: "Location features",
+    items: [
+      { icon: DoorOpen, label: "Private entrance" },
+      { icon: Compass, label: "Courtyard view" },
+      { icon: Umbrella, label: "Minutes to Candolim Beach" },
+    ],
+  },
+  {
+    category: "Outdoor & Pool",
+    items: [
+      { icon: Waves, label: "Private plunge pool" },
+      { icon: Sun, label: "Outdoor seating & Sun loungers" },
+      { icon: Building, label: "Balcony with garden view" },
+    ],
+  },
+  {
+    category: "Parking and facilities",
+    items: [
+      { icon: CarFront, label: "Free parking on premises" },
+      { icon: Dumbbell, label: "Gym (Treadmill, exercise bike, free weights)" },
+      { icon: Building, label: "Building elevator / Lift" },
+    ],
+  },
+  {
+    category: "Services",
+    items: [
+      { icon: PawPrint, label: "Pets allowed" },
+      { icon: BriefcaseBusiness, label: "Dedicated workspace" },
+      { icon: Calendar, label: "Long-term stays allowed" },
+      { icon: Sparkles, label: "Cleaning available during stay" },
+      { icon: Key, label: "Self check-in with building staff" },
+    ],
+  },
+];
+
+const featuredAmenities = [
   { icon: CookingPot, label: "Kitchen" },
   { icon: Wifi, label: "Wifi" },
   { icon: BriefcaseBusiness, label: "Dedicated workspace" },
@@ -23,16 +159,28 @@ const allAmenities = [
   { icon: Video, label: "Exterior security cameras on property" },
   { icon: ShieldAlert, label: "Carbon monoxide alarm", unavailable: true },
   { icon: CigaretteOff, label: "Smoke alarm", unavailable: true },
-  { icon: Fan, label: "Air conditioning" },
-  { icon: Fan, label: "Ceiling fan" },
-  { icon: Bath, label: "Hair dryer" },
-  { icon: Bath, label: "Shampoo & Body wash" },
 ];
 
 export default function PropertyDetails({ property }: PropertyDetailsProps) {
+  const [mounted, setMounted] = useState(false);
   const [showOriginal, setShowOriginal] = useState(false);
   const [showFullDesc, setShowFullDesc] = useState(false);
   const [amenitiesModalOpen, setAmenitiesModalOpen] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (amenitiesModalOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [amenitiesModalOpen]);
 
   return (
     <div className="property-details">
@@ -112,7 +260,7 @@ export default function PropertyDetails({ property }: PropertyDetailsProps) {
       <section className="detail-section amenities-section" id="amenities" aria-labelledby="amenities-heading">
         <h2 id="amenities-heading">What this place offers</h2>
         <div className="amenities-list">
-          {allAmenities.slice(0, 10).map((item) => (
+          {featuredAmenities.map((item) => (
             <Amenity key={item.label} icon={item.icon} label={item.label} unavailable={item.unavailable} />
           ))}
         </div>
@@ -125,22 +273,50 @@ export default function PropertyDetails({ property }: PropertyDetailsProps) {
           Show all 50 amenities
         </button>
 
-        {amenitiesModalOpen && (
-          <div className="photo-lightbox" role="dialog" aria-modal="true" aria-label="All amenities" style={{ background: "#fff", color: "#222" }}>
-            <div style={{ width: "min(100% - 48px, 780px)", margin: "40px auto", padding: "32px", background: "#fff", borderRadius: "16px", maxHeight: "85vh", overflowY: "auto", boxShadow: "0 10px 30px rgba(0,0,0,0.2)" }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "24px" }}>
-                <h2 style={{ margin: 0, fontSize: "24px", fontWeight: 600 }}>What this place offers</h2>
-                <button type="button" onClick={() => setAmenitiesModalOpen(false)} style={{ border: 0, background: "transparent", cursor: "pointer" }}>
-                  <X size={24} />
+        {mounted && amenitiesModalOpen && createPortal(
+          <div className="airbnb-modal-backdrop" onClick={() => setAmenitiesModalOpen(false)}>
+            <div className="airbnb-modal-card amenities-modal-card" onClick={(e) => e.stopPropagation()}>
+              <div className="amenities-modal-header">
+                <button
+                  type="button"
+                  className="modal-close-btn"
+                  onClick={() => setAmenitiesModalOpen(false)}
+                  aria-label="Close modal"
+                >
+                  <X size={20} />
                 </button>
               </div>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "20px 24px" }}>
-                {allAmenities.map((item) => (
-                  <Amenity key={item.label} icon={item.icon} label={item.label} unavailable={item.unavailable} />
+
+              <div className="amenities-modal-body">
+                <h2 className="amenities-modal-title">What this place offers</h2>
+
+                {categorizedAmenities.map((group) => (
+                  <div key={group.category} className="amenity-category-block">
+                    <h3 className="amenity-category-title">{group.category}</h3>
+                    <div className="amenity-rows-list">
+                      {group.items.map((item) => {
+                        const IconComponent = item.icon;
+                        return (
+                          <div
+                            key={item.label}
+                            className={`amenity-row-item${item.unavailable ? " unavailable" : ""}`}
+                          >
+                            <div className="amenity-row-icon">
+                              <IconComponent size={24} strokeWidth={1.5} />
+                            </div>
+                            <span className="amenity-row-label">
+                              {item.unavailable ? <s>{item.label}</s> : item.label}
+                            </span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
                 ))}
               </div>
             </div>
-          </div>
+          </div>,
+          document.body
         )}
       </section>
 
