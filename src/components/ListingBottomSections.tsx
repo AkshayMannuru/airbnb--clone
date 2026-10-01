@@ -6,6 +6,8 @@ import Image from "next/image";
 import {
   ArrowLeft,
   ArrowRight,
+  ChevronLeft,
+  ChevronRight,
   CalendarDays,
   House,
   KeyRound,
@@ -27,25 +29,34 @@ interface ListingBottomSectionsProps {
   property: Property;
 }
 
-const coHosts = ["Sharath", "Aman Dev Paha", "Maria Karen Priyanka", "Simran", "Pallavi", "Sanyukta", "Shruti", "Amisha"];
+const coHosts = [
+  { name: "Sharath", avatar: "/assets/images/avatars/co1.jpg" },
+  { name: "Aman Dev Pahwa", avatar: "/assets/images/avatars/co2.jpg" },
+  { name: "Maria Karen Priyanka", avatar: "/assets/images/avatars/co3.jpg" },
+  { name: "Simran", avatar: "/assets/images/avatars/rev1.jpeg" },
+  { name: "Pallavi", avatar: "/assets/images/avatars/rev3.jpeg" },
+  { name: "Sanyukta", avatar: "/assets/images/avatars/rev5.jpeg" },
+  { name: "Shruti", initial: "S", bg: "#fce8ee", color: "#e31c59" },
+  { name: "Amisha", initial: "A", bg: "#e8f2fe", color: "#1a73e8" },
+];
 
-// Extended array of nearby stays for 2-page carousel
+// Extended array of nearby stays for 2-page carousel matching reference screenshots exactly
 const allNearbyStays = [
-  // Page 1
+  // Page 1 (1 / 2)
   [
-    { id: "stay-1", title: "Beautiful Studio with a view to die for", price: "₹23,600", rating: "4.91", image: propertyPhotos[5]?.src || heroPhotos[0].src, imageAlt: "Studio view" },
-    { id: "stay-2", title: "NAQAB - 1bhk with private pool", price: "₹42,218", rating: "4.95", image: propertyPhotos[2]?.src || heroPhotos[1].src, imageAlt: "1bhk with private pool" },
-    { id: "stay-3", title: "Greentique Luxury Flat with plunge pool, Calangute", price: "₹44,506", rating: "4.94", image: propertyPhotos[12]?.src || heroPhotos[2].src, imageAlt: "Luxury flat plunge pool" },
-    { id: "stay-4", title: "The Tropical Studio | 5 mins to Beach", price: "₹22,824", rating: "4.96", image: propertyPhotos[10]?.src || heroPhotos[3].src, imageAlt: "Tropical studio" },
-    { id: "stay-5", title: "Luxury Casa Bella 1BHK with plunge pool, Calangute", price: "₹39,942", rating: "4.95", image: propertyPhotos[4]?.src || heroPhotos[4].src, imageAlt: "Casa Bella 1BHK" },
+    { id: "stay-1", title: "Beautiful Studio with a view to die for", price: "₹23,600", rating: "4.91", image: "/assets/images/ref_p1_stay1.jpeg", imageAlt: "Beautiful Studio with a view to die for" },
+    { id: "stay-2", title: "NAQAB - 1bhk with private pool", price: "₹42,218", rating: "4.95", image: "/assets/images/ref_p1_stay2.jpeg", imageAlt: "NAQAB - 1bhk with private pool" },
+    { id: "stay-3", title: "Greentique Luxury Flat with plunge pool, Calangute", price: "₹44,506", rating: "4.94", image: "/assets/images/ref_p1_stay3.jpeg", imageAlt: "Greentique Luxury Flat with plunge pool, Calangute" },
+    { id: "stay-4", title: "The Tropical Studio | 5 mins to Beach", price: "₹22,824", rating: "4.96", image: "/assets/images/ref_p1_stay4.jpeg", imageAlt: "The Tropical Studio | 5 mins to Beach" },
+    { id: "stay-5", title: "Luxury Casa Bella 1BHK with plunge pool, Calangute", price: "₹39,942", rating: "4.95", image: "/assets/images/ref_p1_stay5.jpeg", imageAlt: "Luxury Casa Bella 1BHK with plunge pool, Calangute" },
   ],
-  // Page 2
+  // Page 2 (2 / 2)
   [
-    { id: "stay-6", title: "Amor de Goa Penthouse with Sunset Jacuzzi", price: "₹48,900", rating: "4.98", image: propertyPhotos[8]?.src || heroPhotos[0].src, imageAlt: "Penthouse Jacuzzi" },
-    { id: "stay-7", title: "Villa Sol - 2BHK Garden Pool Residence", price: "₹36,150", rating: "4.92", image: propertyPhotos[14]?.src || heroPhotos[1].src, imageAlt: "Villa Sol" },
-    { id: "stay-8", title: "Candolim Bayfront Modern Condominium", price: "₹29,800", rating: "4.89", image: propertyPhotos[15]?.src || heroPhotos[2].src, imageAlt: "Bayfront Condominium" },
-    { id: "stay-9", title: "Sinquerim Palms Luxury 1BHK Apartment", price: "₹25,400", rating: "4.93", image: propertyPhotos[7]?.src || heroPhotos[3].src, imageAlt: "Palms Luxury Apartment" },
-    { id: "stay-10", title: "Portuguese Heritage Courtyard Villa", price: "₹52,000", rating: "4.97", image: propertyPhotos[16]?.src || heroPhotos[4].src, imageAlt: "Heritage Villa" },
+    { id: "stay-6", title: "The Tropical Studio | 5 mins to Beach", price: "₹22,824", rating: "4.96", image: "/assets/images/ref_p2_stay1.jpeg", imageAlt: "The Tropical Studio | 5 mins to Beach" },
+    { id: "stay-7", title: "Luxury Casa Bella 1BHK with plunge pool, Calangute", price: "₹39,942", rating: "4.95", image: "/assets/images/ref_p2_stay2.jpeg", imageAlt: "Luxury Casa Bella 1BHK with plunge pool, Calangute" },
+    { id: "stay-8", title: "Kanso by Earthen Window | Jacuzzi | Terrace | Pool", price: "₹45,648", rating: "5.0", image: "/assets/images/ref_p2_stay3.jpeg", imageAlt: "Kanso by Earthen Window | Jacuzzi | Terrace | Pool" },
+    { id: "stay-9", title: "Luxury Apt | Private Pool | 6 Mins from Beach", price: "₹48,786", rating: "4.93", image: "/assets/images/ref_p2_stay4.jpeg", imageAlt: "Luxury Apt | Private Pool | 6 Mins from Beach" },
+    { id: "stay-10", title: "Serendipity Cottage - Calm Stay in Calangute-Baga.", price: "₹22,824", rating: "4.92", image: "/assets/images/ref_p2_stay5.jpeg", imageAlt: "Serendipity Cottage - Calm Stay in Calangute-Baga." },
   ],
 ];
 
@@ -346,18 +357,27 @@ export default function ListingBottomSections({ property }: ListingBottomSection
           </div>
 
           <div className="host-extra-column">
-            <h3>Co-hosts</h3>
+            <h3>Co-Hosts</h3>
             <ul className="co-host-list">
-              {coHosts.map((name, index) => (
-                <li key={name}>
-                  <Image
-                    className="co-host-avatar"
-                    src={listingMedia.coHostAvatars[index % listingMedia.coHostAvatars.length]}
-                    alt={`${name}, co-host`}
-                    width={39}
-                    height={39}
-                  />
-                  {name}
+              {coHosts.map((host) => (
+                <li key={host.name}>
+                  {host.avatar ? (
+                    <Image
+                      className="co-host-avatar"
+                      src={host.avatar}
+                      alt={`${host.name}, co-host`}
+                      width={40}
+                      height={40}
+                    />
+                  ) : (
+                    <span
+                      className="co-host-initial-badge"
+                      style={{ backgroundColor: host.bg, color: host.color }}
+                    >
+                      {host.initial}
+                    </span>
+                  )}
+                  <span>{host.name}</span>
                 </li>
               ))}
             </ul>
@@ -444,53 +464,64 @@ export default function ListingBottomSections({ property }: ListingBottomSection
             <span>{nearbyPage + 1} / {allNearbyStays.length}</span>
             <button
               type="button"
-              onClick={() => setNearbyPage((prev) => (prev > 0 ? prev - 1 : allNearbyStays.length - 1))}
+              onClick={() => setNearbyPage((prev) => Math.max(0, prev - 1))}
+              disabled={nearbyPage === 0}
               aria-label="Previous stays page"
               title="Previous stays"
             >
-              <ArrowLeft size={16} />
+              <ChevronLeft size={16} strokeWidth={2.2} />
             </button>
             <button
               type="button"
-              onClick={() => setNearbyPage((prev) => (prev < allNearbyStays.length - 1 ? prev + 1 : 0))}
+              onClick={() => setNearbyPage((prev) => Math.min(allNearbyStays.length - 1, prev + 1))}
+              disabled={nearbyPage === allNearbyStays.length - 1}
               aria-label="Next stays page"
               title="Next stays"
             >
-              <ArrowRight size={16} />
+              <ChevronRight size={16} strokeWidth={2.2} />
             </button>
           </div>
         </div>
 
-        <div className="nearby-stays-grid">
-          {currentStaysBatch.map((stay) => {
-            const isSaved = !!savedStays[stay.id];
-            return (
-              <article
-                className="nearby-stay-card"
-                key={stay.id}
-                onClick={() => setSelectedNearbyStay(stay)}
-                title={`Click to view ${stay.title}`}
-              >
-                <div className="nearby-stay-art">
-                  <Image className="nearby-stay-image" src={stay.image} alt={stay.imageAlt} fill sizes="(max-width: 1120px) 20vw, 260px" />
-                  <button
-                    type="button"
-                    aria-label={`Save ${stay.title} to wishlist`}
-                    className={`nearby-save-button${isSaved ? " is-saved" : ""}`}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      toggleSaveStay(stay);
-                    }}
-                    title={isSaved ? "Saved to wishlist" : "Save to wishlist"}
-                  >
-                    {isSaved ? "♥" : "♡"}
-                  </button>
-                </div>
-                <h3>{stay.title}</h3>
-                <p>{stay.price} <span aria-hidden="true">★</span> {stay.rating}</p>
-              </article>
-            );
-          })}
+        <div className="nearby-carousel-viewport">
+          <div
+            className="nearby-carousel-track"
+            style={{ transform: `translateX(-${nearbyPage * 100}%)` }}
+          >
+            {allNearbyStays.map((pageBatch, pageIdx) => (
+              <div key={pageIdx} className="nearby-stays-grid">
+                {pageBatch.map((stay) => {
+                  const isSaved = !!savedStays[stay.id];
+                  return (
+                    <article
+                      className="nearby-stay-card"
+                      key={stay.id}
+                      onClick={() => setSelectedNearbyStay(stay)}
+                      title={`Click to view ${stay.title}`}
+                    >
+                      <div className="nearby-stay-art">
+                        <Image className="nearby-stay-image" src={stay.image} alt={stay.imageAlt} fill unoptimized quality={100} priority sizes="(max-width: 1200px) 33vw, 600px" />
+                        <button
+                          type="button"
+                          aria-label={`Save ${stay.title} to wishlist`}
+                          className={`nearby-save-button${isSaved ? " is-saved" : ""}`}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toggleSaveStay(stay);
+                          }}
+                          title={isSaved ? "Saved to wishlist" : "Save to wishlist"}
+                        >
+                          {isSaved ? "♥" : "♡"}
+                        </button>
+                      </div>
+                      <h3>{stay.title}</h3>
+                      <p>{stay.price} <span aria-hidden="true">★</span> {stay.rating}</p>
+                    </article>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

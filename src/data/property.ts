@@ -53,12 +53,12 @@ const photoAssets = [
   "090d8b0b-b539-42c0-84f8-e1fb0cdf9a93.jpeg", // 1 - 2nd Hero Image (Requested Lounge Photo)
   "9be71047-fc52-438a-9270-75cb470f6752.jpeg", // 2 - 3rd Hero Image (Jacuzzi Tub)
   "67c61c6f-6260-4809-9510-0360e58a345d.jpeg", // 3 - 4th Hero Image (Bedroom)
-  "23ea6621-6f74-4baa-acea-2fd03e312b41.jpeg", // 4 - 5th Hero Image (Building Exterior)
+  "c904e1ab-a39d-4ef0-bdea-8c0bd16b9e3d.jpeg", // 4 - 5th Hero Image (Exact Building Close-up Photo)
   "70325367-cbae-4993-b560-18cd3f6edd53.jpeg", // 5
   "56c44812-52c0-4481-90d8-101ec1f34c7a.jpeg", // 6
   "97c78f8a-5090-4663-aebc-ba4e13b47092.jpeg", // 7
   "9aa8e65f-94ac-4ba0-9a10-9ec91e536d22.jpeg", // 8
-  "c904e1ab-a39d-4ef0-bdea-8c0bd16b9e3d.jpeg", // 9
+  "23ea6621-6f74-4baa-acea-2fd03e312b41.jpeg", // 9
   "fc02f48f-a937-42c5-895d-f9cc3113d6ca.jpeg", // 10
   "a45feaa2-b607-4092-83ac-5fd4b2894959.jpeg", // 11
   "a9831aeb-f441-44f5-a38f-4cf54e3f0fcf.jpeg", // 12
@@ -170,11 +170,11 @@ export const heroPhotos = heroPhotoIndexes.map((index) => propertyPhotos[index])
 const photoById = (id: number) => propertyPhotos.find((photo) => photo.id === id) || propertyPhotos[0];
 
 export const nearbyStays = [
-  { title: "Beautiful Studio with a view to die for", price: "₹23,600", rating: "4.91", image: photoById(6).src, imageAlt: photoById(6).alt },
-  { title: "NAQAB - 1bhk with private pool", price: "₹42,218", rating: "4.95", image: photoById(3).src, imageAlt: photoById(3).alt },
-  { title: "Greentique Luxury Flat with plunge pool, Calangute", price: "₹44,506", rating: "4.94", image: photoById(13).src, imageAlt: photoById(13).alt },
-  { title: "The Tropical Studio | 5 mins to Beach", price: "₹22,824", rating: "4.96", image: photoById(11).src, imageAlt: photoById(11).alt },
-  { title: "Luxury Casa Bella 1BHK with plunge pool, Calangute", price: "₹39,942", rating: "4.95", image: photoById(5).src, imageAlt: photoById(5).alt },
+  { title: "Beautiful Studio with a view to die for", price: "₹23,600", rating: "4.91", image: "/assets/images/ref_p1_stay1.jpeg", imageAlt: "Beautiful Studio with a view to die for" },
+  { title: "NAQAB - 1bhk with private pool", price: "₹42,218", rating: "4.95", image: "/assets/images/ref_p1_stay2.jpeg", imageAlt: "NAQAB - 1bhk with private pool" },
+  { title: "Greentique Luxury Flat with plunge pool, Calangute", price: "₹44,506", rating: "4.94", image: "/assets/images/ref_p1_stay3.jpeg", imageAlt: "Greentique Luxury Flat with plunge pool, Calangute" },
+  { title: "The Tropical Studio | 5 mins to Beach", price: "₹22,824", rating: "4.96", image: "/assets/images/ref_p1_stay4.jpeg", imageAlt: "The Tropical Studio | 5 mins to Beach" },
+  { title: "Luxury Casa Bella 1BHK with plunge pool, Calangute", price: "₹39,942", rating: "4.95", image: "/assets/images/ref_p1_stay5.jpeg", imageAlt: "Luxury Casa Bella 1BHK with plunge pool, Calangute" },
 ];
 
 export const property: Property = {

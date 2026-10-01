@@ -28,8 +28,10 @@ function GalleryTile({ image, index, onClick }: GalleryTileProps) {
         src={image.src}
         alt={image.alt}
         fill
-        priority={index === 0}
-        sizes={index === 0 ? "(max-width: 1120px) 55vw, 620px" : "(max-width: 1120px) 27vw, 300px"}
+        priority
+        quality={100}
+        unoptimized
+        sizes={index === 0 ? "(max-width: 1120px) 55vw, 800px" : "(max-width: 1120px) 28vw, 400px"}
         className="gallery-image"
       />
     </button>

@@ -304,15 +304,9 @@ export default function Header() {
     e.preventDefault();
     setSearchModalTab(null);
 
-    // Smooth scroll down to listing photos or reservation area
-    const targetEl = document.getElementById("photos") || document.getElementById("reservation");
-    if (targetEl) {
-      targetEl.scrollIntoView({ behavior: "smooth" });
-    }
-
-    const guestText = totalGuests > 0 ? `${totalGuests} Guest${totalGuests > 1 ? "s" : ""}` : "All Guests";
+    const guestText = totalGuests > 0 ? `${totalGuests} Guest${totalGuests > 1 ? "s" : ""}` : "2 Guests";
     const destText = selectedDestination !== "Anywhere" ? selectedDestination : "Candolim, Goa";
-    const datesText = selectedDatesText !== "Anytime" ? selectedDatesText : "14–19 Oct 2026";
+    const datesText = selectedDatesText !== "Anytime" ? selectedDatesText : "Anytime";
 
     setAlertState({
       open: true,
@@ -320,6 +314,12 @@ export default function Header() {
       title: "Search Results Updated 🔍",
       message: `Showing top luxury stays in ${destText} for ${datesText} (${guestText}).`,
     });
+
+    // Reset search entries back to default so the user can easily search for another stay
+    setSelectedDestination("Anywhere");
+    setSelectedDatesText("Anytime");
+    setSearchGuests({ adults: 0, children: 0, infants: 0, pets: 0 });
+    setDestQuery("");
   };
 
   const filteredDestinations = popularDestinations.filter(

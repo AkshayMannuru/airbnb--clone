@@ -3,16 +3,16 @@
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
-import { KeyRound, MessageSquare, Star, Tag, X, Search, ThumbsUp } from "lucide-react";
+import { SprayCan, CheckCircle2, KeyRound, MessageSquare, Map, Tag, Star, X, Search, ThumbsUp } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { listingMedia } from "@/data/property";
 
-const ratingCategories: { label: string; value: string; icon?: LucideIcon; image?: string }[] = [
-  { label: "Cleanliness", value: "5.0", image: listingMedia.ratingCategoryImages.Cleanliness },
-  { label: "Accuracy", value: "5.0", image: listingMedia.ratingCategoryImages.Accuracy },
+const ratingCategories: { label: string; value: string; icon: LucideIcon }[] = [
+  { label: "Cleanliness", value: "5.0", icon: SprayCan },
+  { label: "Accuracy", value: "5.0", icon: CheckCircle2 },
   { label: "Check-in", value: "5.0", icon: KeyRound },
   { label: "Communication", value: "5.0", icon: MessageSquare },
-  { label: "Location", value: "4.8", image: listingMedia.ratingCategoryImages.Location },
+  { label: "Location", value: "4.8", icon: Map },
   { label: "Value", value: "4.8", icon: Tag },
 ];
 
@@ -297,11 +297,11 @@ export default function GuestReviews() {
             </div>
           ))}
         </div>
-        {ratingCategories.map(({ label, value, icon: Icon, image }) => (
+        {ratingCategories.map(({ label, value, icon: Icon }) => (
           <div className="rating-category" key={label}>
             <h3>{label}</h3>
             <strong>{value}</strong>
-            {image ? <Image src={image} alt="" width={36} height={36} aria-hidden="true" /> : Icon && <Icon size={26} strokeWidth={1.65} aria-hidden="true" />}
+            <Icon size={28} strokeWidth={1.55} aria-hidden="true" />
           </div>
         ))}
       </div>
